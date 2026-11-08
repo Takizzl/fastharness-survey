@@ -4,6 +4,13 @@
 
 
 
+## 2026-11-08 · RoboBranch：同状态分支探索与指南更新
+
+- 新增[RoboBranch知识卡](papers/robobranch.md)、[完整阅读笔记](ideas/robobranch-reading.md)和[离线图文汇报](reports/robobranch.html)，保留三张论文原图。
+- 归入Code + Policy，关联Memory与技能成长；同步首页计数、审阅表及原文来源记录。
+- 整理候选生成、仿真反馈选分支、每任务8轮指南更新、冻结指南评测、消融与串并行耗时；区分任务内留出与跨任务泛化。
+- Codex对照用户提供的20页匿名原文整理并自审；团队保留匿名，ICLR 2027仅标投稿；讨论方案与论文验证结果分开，未运行作者实验。
+
 ## 2026-11-05 · 修复提交后的链接检查
 
 - 更正PhysicalRSI基线集成链接的目录大小写：`policy/PhysicalRSI`。

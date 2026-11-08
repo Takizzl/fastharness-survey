@@ -21,6 +21,7 @@ p{margin:0}
 .note{font-size:12px;color:#646a73;margin:0 0 8px}
 </style></head><body>
 <h3>FastHarness 论文审阅表</h3>
+<p class="note">2026-11-08：新增RoboBranch，Codex对照用户提供的20页匿名原文整理并自审；保留ICLR 2027投稿阶段、同状态分支与任务内留出评测边界；论文结果与讨论方案分开记录。</p>
 <p class="note">2026-11-05：新增LIFE，Codex依据用户笔记、论文v2与官方代码说明整理并自审；区分新增实验、ReSight复用结果和在线更新边界。</p>
 <p class="note">2026-11-03：新增REA与EBench-Astra；Codex依据原文、官方实现与阅读问答整理并自审，区分路由变体、Judge指标与评测条件。</p>
 <p class="note">2026-10-29：按用户分类新增RAX（RSI系统）、RPG（Sim2Real）；方法与结果由Codex对照原论文整理并自审。</p>
@@ -46,7 +47,7 @@ p{margin:0}
 </tr>
 
 <tr>
-<td class="m" rowspan="9">2. Code + Policy</td>
+<td class="m" rowspan="10">2. Code + Policy</td>
 <td class="p"><a href="https://arxiv.org/abs/2603.22435">CaP-X</a><br><b>（ICML 2026）</b><br></td>
 <td class="c">Code-as-Policy 依赖人写的高层 API，看不出模型本身能力</td>
 <td>Coding Agent 只拿 <b>Low-level Primitive</b>（SAM3 分割、IK 求解、Motion Planning），<b>多轮写代码</b>：每轮执行后读取 stdout / 报错，以及 VDM（把前后图像变化转成文字），据此改代码；CaP-Agent0 再加入从成功代码中<b>自动提炼的 Skill Library</b>，并<b>多模型并行生成、合成一份代码</b>执行；CaP-RL 用 <b>GRPO</b>、以仿真成功为奖励训练 Qwen2.5-Coder-7B。</td>
@@ -125,6 +126,15 @@ p{margin:0}
 </tr>
 <tr><td class="p"><a href="https://arxiv.org/abs/2606.13097v2">FCGraft</a><br>ICML 2026</td><td>代码策略反复prefill带来生成延迟，全量重生成容易破坏有效控制结构。</td><td>检索已验证函数及KV缓存，拼接代码并局部修补，成功后更新函数缓存库。<br><a href="../papers/fcgraft.md">知识卡</a></td><td>论文另评估仿真代码策略生成；本次索引保留已有笔记中的真机表2结果，不将策略合成时间当作整次任务耗时。</td><td>办公桌整理、厨房准备各9种条件×3次，共54次；成功率77.78%／81.48%，策略合成时间3.80／2.85秒。办公桌RAGCache成功率44.44%。</td><td class="c">Sungkyunkwan University</td></tr>
 <tr><td class="p"><b>REA</b><br>REA: A Routed Embodied Agent Runtime for Asynchronous Brain-Cerebellum Control<br><a href="https://arxiv.org/abs/2610.42053v1">paper</a> <a href="https://github.com/InfRec-Cardinal/REA">code</a> <a href="https://mikeeeeeeeeeeeeee.github.io/REA/">website</a><br><a href="../papers/rea.md">知识卡</a> · <a href="../reports/rea.html">阅读页</a></td><td>大模型延迟会阻塞快策略；只凭异常不能发现任务未完成的静默失败。</td><td>统一策略接口，按统计或Agent选程序，按异常或视觉判断触发恢复。按开发排序、视觉检查、共享预算恢复；学习式开局选择与真机异步另列。</td><td>LIBERO-Pro 60配置×50种子：REA-M／A 95.9%，SDK 94.7%；37个程序对齐任务为95.3%对93.7%。RoboTwin固定100场景：VLA路由84%，VLA＋Code 86%，MEDex 80%；仅开局选择，历史对照与开发隔离限制见阅读页。</td><td>G1推椅子8/10，SDK 5/10；Aloha四Agent比较REA 10/10、ASPIRE 8/10；另一次异步π0.5＋Code 8/10、π0.5 3/10，两组日期与配置不同。</td><td class="c">NUS<br>InfRec</td></tr>
+
+<tr>
+<td class="p"><a href="https://openreview.net/forum?id=TJteJVAzk1">RoboBranch</a><br>ICLR 2027匿名投稿<br><a href="../papers/robobranch.md">知识卡</a> · <a href="../reports/robobranch.html">阅读页</a></td>
+<td>独立rollout在每个状态只观察一个动作结果，重新尝试难以复现完全相同的起点。</td>
+<td>冻结Qwen和VLA，同状态比较10个候选结果，逐轮修订任务指南，评测执行单条轨迹。Agent与Learner为同一个冻结Qwen3.8-Flash-Next；Learner结合图像、机器人状态及仿真进度／成功信号选后继。每任务8轮，轮末用全部分支更新指南；无SFT或RL参数更新。</td>
+<td>同Qwen的Harness VLA对比：LIBERO-Pro 800局61.9%→73.4%；RoboCasa365 50任务340局、任务等权39.4%→49.0%；RoboTwin C2R 250局46.8%→57.6%。同任务留出seed／clean→randomized；非跨任务零开发。RoboCasa十候选提案＋执行：串行271.66s，并行44.46s，不是八轮开发总耗时。</td>
+<td>未报告真机或Sim2Real实验；全部结果来自仿真。</td>
+<td class="c">Anonymous；作者与机构未公开</td>
+</tr>
 
 <tr>
 <td class="m" rowspan="6">3. Memory</td>

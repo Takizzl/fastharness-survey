@@ -271,5 +271,14 @@
     "location": "v2 §2–6、表2–10与15–18、附录B–D；官方README、robobeats/README.md及gate.py（blob caaa64ef）",
     "result": "RoboBeats-2B：Charades-STA在线R@0.5 57.3%，base 7.4%；SSS-Bench 171视频618问，仅文本记忆均匀采样46.5%→60.5%。沿用ReSight的FindingDory留出81–90集597问：冻结能力37.5%→65.8%，128.8K→39.4K在线tokens/问，不含构建成本。 A3 Ultra连续24小时录像先采集再离线构建：256窗口、1296关键帧。6问各3次，同GPT-6.1-sol：LIFE 29.5/30（98.3%），Codex B 28.5/30（95%）；回答80.6秒、172.8K输入tokens/记录，不含构建成本，非物理操作成功率。",
     "整理": "Codex依据原文、官方实现说明与用户笔记整理并自审；未运行模型或机器人实验"
+  },
+  "robobranch": {
+    "date": "2026-11-08",
+    "source": "https://openreview.net/forum?id=TJteJVAzk1",
+    "location": "用户提供的ICLR 2027匿名稿（投稿41121），20页；§3–5、Algorithm 1、Tables 1–6、8–12、Appendices A–E",
+    "result": "同Qwen基线：LIBERO-Pro61.9%→73.4%，RoboCasa36539.4%→49.0%，RoboTwin C2R250局46.8%→57.6%；无参数更新，指南按任务开发后冻结评测，无真机实验。",
+    "document_sha256": "4096b8a8980182fbebea0712114bc20784e12043915389aa06f722a2c16e3dc8",
+    "source_note": "内容按用户提供的原文核对；OpenReview公开入口与投稿元数据对应，访问受限不算网页内容验证通过；未取得官方代码或审稿意见正文。",
+    "reviewed_by": "Codex，依据原文与用户阅读讨论整理并自审"
   }
 }

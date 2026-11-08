@@ -10,7 +10,7 @@
 | Category | Focus | Papers |
 |:---:|:---:|:---:|
 | [1. VLM1 + VLM2](#vlm) | Plugging in VLMs, failure reflection | 1 |
-| [2. Code + Policy](#code-policy) | Code / orchestration driving policies | 9 |
+| [2. Code + Policy](#code-policy) | Code / orchestration driving policies | 10 |
 | [3. Memory](#memory) | Memory mechanisms | 6 |
 | [4. Skill Growth](#skill) | Accumulating a skill library | 2 |
 | [5. Real-Robot Self-Improvement](#real-robot) | Iterating policies on real robots | 3 |
@@ -52,6 +52,7 @@
 | **RoboAuto**: Autonomous Robot Program Search through Multi-Level Physical Understanding<br>\[[Paper](https://arxiv.org/abs/2610.36533v1)\] \[[Website](https://roboauto-ai.github.io/)\] · [笔记](papers/roboauto.md) | arXiv 2026.10 | Agent检索物体知识、测量场景，分阶段写代码并验证，失败后修改或做诊断实验。 | RoboTwin 4任务各50次：24.5%→91.5% | Washington Univ. in St. Louis |
 | **FCGraft**: Robust and Rapid Code-Policy Synthesis for Embodied Agents<br>\[[Paper](https://arxiv.org/abs/2606.13097v2)\] · [笔记](papers/fcgraft.md) | ICML 2026 | 检索已验证函数及KV缓存，拼接代码并局部修补，成功后更新函数缓存库。 | 真机办公桌27次：RAGCache44.44%→77.78% | Sungkyunkwan Univ. |
 | **REA**: A Routed Embodied Agent Runtime for Asynchronous Brain-Cerebellum Control<br>\[[Paper](https://arxiv.org/abs/2610.42053v1)\] \[[Code](https://github.com/InfRec-Cardinal/REA)\] \[[Website](https://mikeeeeeeeeeeeeee.github.io/REA/)\] | arXiv 2026.10 | 统一策略接口，按统计或Agent选程序，按异常或视觉判断触发恢复 | LIBERO-Pro 3000次：95.9%，SDK 94.7% | NUS<br>InfRec |
+| **RoboBranch**: Branching Exploration as a New Scaling Axis for Robot-Use Agents<br>\[[Paper](https://openreview.net/forum?id=TJteJVAzk1)\] · [笔记](papers/robobranch.md) | ICLR 2027 投稿 | 冻结Qwen和VLA，同状态比较10个候选结果，逐轮修订任务指南，评测执行单条轨迹。 | RoboTwin250局：同Qwen基线46.8%→57.6% | Anonymous |
 
 <br>
 
