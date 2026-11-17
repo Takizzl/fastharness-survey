@@ -4,6 +4,13 @@
 
 
 
+## 2026-11-18 · AMP1+、JustRUA与PEAR：记忆、技能与参数迭代
+
+- 新增3篇知识卡、完整笔记和离线HTML，新增[三篇迭代对比](reports/amp-justrua-pear.html)，保留5张不重复的原论文图。
+- AMP1+归入Memory，JustRUA归入Code + Policy，PEAR归入RL后训练优化；同步分类计数、审阅表和一手来源记录。
+- 补齐初始化、Memory读写、五轮技能修改、GRPO批次与课程、泛化及Sim2Real；保留JustRUA技能库的负结果与PEAR完整RoboDojo5.50%。
+- Codex对照论文v1与官方代码快照整理并自审，明确论文与公开脚本的计量差异；原始用户笔记仅本地归档，未运行作者实验。
+
 ## 2026-11-08 · RoboBranch：同状态分支探索与指南更新
 
 - 新增[RoboBranch知识卡](papers/robobranch.md)、[完整阅读笔记](ideas/robobranch-reading.md)和[离线图文汇报](reports/robobranch.html)，保留三张论文原图。

@@ -10,14 +10,14 @@
 | Category | Focus | Papers |
 |:---:|:---:|:---:|
 | [1. VLM1 + VLM2](#vlm) | Plugging in VLMs, failure reflection | 1 |
-| [2. Code + Policy](#code-policy) | Code / orchestration driving policies | 10 |
-| [3. Memory](#memory) | Memory mechanisms | 6 |
+| [2. Code + Policy](#code-policy) | Code / orchestration driving policies | 11 |
+| [3. Memory](#memory) | Memory mechanisms | 7 |
 | [4. Skill Growth](#skill) | Accumulating a skill library | 2 |
 | [5. Real-Robot Self-Improvement](#real-robot) | Iterating policies on real robots | 3 |
 | [6. Harness Evolution](#harness-evolution) | Harness search, selection, diagnosis and constraints | 5 |
 | [7. RSI Projects](#rsi-projects) | Integrated robot systems and self-improvement | 6 |
 | [8. Perception Foundation Models](#perception) | Spatial grounding for action models | 1 |
-| [9. RL 后训练优化](#rl-post-training) | Planner, tool use and code generation | 4 |
+| [9. RL 后训练优化](#rl-post-training) | Planner, tool use and code generation | 5 |
 | [10. Sim2Real](#sim2real) | Simulation practice and physical deployment | 2 |
 | [11. Planner External Augmentation](#planner-augmentation) | State, knowledge and action feasibility | 1 |
 | [12. Perception and Execution](#perception-execution) | Observation, action interfaces and policy conditioning | 4 |
@@ -53,6 +53,7 @@
 | **FCGraft**: Robust and Rapid Code-Policy Synthesis for Embodied Agents<br>\[[Paper](https://arxiv.org/abs/2606.13097v2)\] · [笔记](papers/fcgraft.md) | ICML 2026 | 检索已验证函数及KV缓存，拼接代码并局部修补，成功后更新函数缓存库。 | 真机办公桌27次：RAGCache44.44%→77.78% | Sungkyunkwan Univ. |
 | **REA**: A Routed Embodied Agent Runtime for Asynchronous Brain-Cerebellum Control<br>\[[Paper](https://arxiv.org/abs/2610.42053v1)\] \[[Code](https://github.com/InfRec-Cardinal/REA)\] \[[Website](https://mikeeeeeeeeeeeeee.github.io/REA/)\] | arXiv 2026.10 | 统一策略接口，按统计或Agent选程序，按异常或视觉判断触发恢复 | LIBERO-Pro 3000次：95.9%，SDK 94.7% | NUS<br>InfRec |
 | **RoboBranch**: Branching Exploration as a New Scaling Axis for Robot-Use Agents<br>\[[Paper](https://openreview.net/forum?id=TJteJVAzk1)\] · [笔记](papers/robobranch.md) | ICLR 2027 投稿 | 冻结Qwen和VLA，同状态比较10个候选结果，逐轮修订任务指南，评测执行单条轨迹。 | RoboTwin250局：同Qwen基线46.8%→57.6% | Anonymous |
+| **JustRUA**: A Controlled Study of GPT-6 Robot-Use Agents<br>\[[Paper](https://arxiv.org/abs/2611.16009v1)\] \[[Code](https://github.com/ZefanW/JustRUA)\] \[[Website](https://zefanw.github.io/JustRUA/)\] | arXiv 2026.11 | 固定Astra与规划器，拆分验证历史、动作、经验和几何；最终保留局内历史、短运动与几何。 | RoboDojo111局：技能库38.0→37.0分 | HUST<br>Tsinghua |
 
 <br>
 
@@ -68,6 +69,7 @@
 | **MemEvolve**: Meta-Evolution of Agent Memory Systems<br>\[[Paper](https://arxiv.org/abs/2512.18746v1)\] \[[Code](https://github.com/bingreeky/MemEvolve)\] | ICML 2026 | 内层积累执行记忆，外层根据反馈改写记忆编码、存储、检索与管理代码。 | xBench-DS 100题：Flash-Searcher 69%→74%（pass@1） | OPPO<br>NUS |
 | **EmbodiedRSI**: Active Continual Robot Learning Through Hypothesis-Guided Co-Evolution<br>\[[Paper](https://arxiv.org/abs/2610.10498v1)\] \[[Website](https://geeksongs.github.io/agentic_robotics/)\] · [知识笔记](papers/embodiedrsi.md) | arXiv 2026.10 | 冻结VLA，试验演化代码与技能，用后续执行收益通过PPO训练记忆管理器。 | RoboCasa365总体：Harness VLA 63.6%→77.0% | Columbia<br>Princeton |
 | **LIFE**: Learning to Live: A Step Toward Lifelong Embodied Intelligence<br>\[[Paper](https://arxiv.org/abs/2611.00180v2)\] \[[Code](https://github.com/AgibotTech/LIFE)\] · [笔记](papers/life.md) | arXiv 2026.10 | 轻量模型筛选事件，文件记忆保留证据，Coding Agent提炼并注册查询工具与技能 | 24小时录像6问：Codex B 95%，LIFE 98.3% | Agibot |
+| **AMP1+**: On Agentic Manipulation Policies<br>\[[Paper](https://arxiv.org/abs/2611.09892v1)\] \[[Code](https://github.com/apple-aiml-research/ml-amp)\] \[[Website](https://apple-aiml-research.github.io/ml-amp/)\] | arXiv 2026.11 | 固定模型，练习后更新笔记与Python库，分别测试任务独立记忆和跨任务共享记忆。 | RoboDojo42任务：练习后SR26.4%→84.1% | Apple |
 
 <br>
 
@@ -142,6 +144,7 @@
 | **AgenticRoboRL**: Bringing Coding-Agent Post-Training to Agentic Robotics<br>\[[Paper](https://arxiv.org/abs/2610.28589)\] \[[Code](https://github.com/xinxinliu-ai/AgenticRoboRL)\] \[[Website](https://xinxinliu-ai.github.io/AgenticRoboRL/)\] | arXiv 2026.10 | 成功示范 SFT 后，用多轮 RL 训练 9B Planner 调用 VLA 或生成控制代码 | RPent / LIBERO-PRO：18.1%→65.1%→71.0% | UCF<br>USC |
 | **SkillRL**: Evolving Agents via Recursive Skill-Augmented Reinforcement Learning<br>\[[Paper](https://arxiv.org/abs/2602.08234v2)\] \[[Code](https://github.com/aiming-lab/SkillRL)\] · [笔记](papers/skillrl.md) | NeurIPS 2026 | o3提炼文字技能，SFT与GRPO训练Qwen使用技能，训练失败推动技能库更新。 | ALFWorld：固定技能84.4%→动态89.9% | UNC-Chapel Hill<br>University of Chicago |
 | **CaPtain**: A Pipeline for Post-Training Code-as-Policy Robot Agents<br>\[[Paper](https://waltstephen.github.io/captain/assets/paper/CaPtain.pdf)\] \[[Code](https://github.com/waltstephen/CaPtain)\] \[[Website](https://waltstephen.github.io/captain/)\] · [笔记](papers/captain.md) | 技术论文 2026 | Qwen先SFT再RL，物理状态Critic估计调用前后进展，为代码调用分配信用。 | LIBERO留出240局：SFT55.4%→RL73.8% | CUHK MMLab<br>NovaXBot |
+| **PEAR**: Training Reasoning Models in Simulation to Natively Use Real Robots<br>\[[Paper](https://arxiv.org/abs/2611.18562v1)\] \[[Code](https://github.com/mit-han-lab/pear)\] \[[Website](https://mit-han-lab.github.io/pear-blog/)\] | arXiv 2026.11 | 仿真GRPO训练Qwen3.8-27B看图生成末端动作，每1024条有效episode更新一次。 | LIBERO2000局：SR1.6%→74.4% | MIT<br>NVIDIA |
 
 <br>
 

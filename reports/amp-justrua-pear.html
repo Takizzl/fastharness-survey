@@ -1,0 +1,167 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AMP1+ · JustRUA · PEAR · 迭代方式对比</title><style>
+:root{
+  --bg:#F3F6F8;--surface:#FFFFFF;--sidebar:#FAFBFC;--soft:#F8FAFC;
+  --ink:#213344;--muted:#536578;--subtle:#697A89;--border:#DDE5EB;
+  --teal:#187F79;--indigo:#4766A6;--gold:#9C742B;--purple:#7D5D91;
+  --font:"Times New Roman","SimSun",serif;--section:var(--teal)
+}
+*{box-sizing:border-box}html{scroll-padding-top:20px}body{margin:0;background:var(--bg);color:var(--ink);font:21px/1.55 var(--font)}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}a:focus-visible,input:focus-visible,summary:focus-visible,.table-wrap:focus-visible,.figure-viewport:focus-visible{outline:3px solid var(--teal);outline-offset:4px}
+.left-nav{position:fixed;inset:0 auto 0 0;width:236px;padding:27px 16px;background:var(--sidebar);border-right:1px solid var(--border);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;font-size:14px}
+.nav-heading{font-size:19px;padding:0 9px;margin-bottom:18px}.nav-group{margin-bottom:18px}.nav-group h2{font-size:13px;line-height:1.4;letter-spacing:.025em;color:var(--section);padding:0 10px;margin:0 0 5px}
+.section-link{display:flex;align-items:baseline;gap:9px;min-height:44px;padding:10px;border-radius:6px;color:var(--muted);line-height:1.45}.section-link span{font-size:12px;min-width:19px;color:var(--subtle)}
+.section-link:hover{background:#EEF3F6;text-decoration:none}.section-link[aria-current="location"]{background:#E8F3F0;color:#176D66;font-weight:700;box-shadow:inset 3px 0 #288B7E}
+.nav-back{display:block;padding:14px 10px 0;border-top:1px solid var(--border);color:var(--muted)}
+.layout{margin-left:236px;padding:0 22px}.report{max-width:1500px;margin:auto}
+.report-section{scroll-margin-top:20px;margin:24px 0;padding:34px 42px;background:var(--surface);border:1px solid var(--border);border-top:3px solid var(--section);border-radius:14px;box-shadow:0 6px 24px #20334807;min-width:0}
+.hero{background:linear-gradient(125deg,#FFFFFF 40%,#EDF4F8);padding-top:44px;padding-bottom:44px}.label{font-size:19px;line-height:1.4;color:var(--section);margin:0 0 9px}
+h1{font-size:64px;line-height:1.2;margin:0 0 12px}h1 small{display:block;font-size:27px;font-weight:400;line-height:1.4;margin-top:12px}h2{font-size:34px;line-height:1.35;margin:0}h3{font-size:23px;line-height:1.3;margin:0 0 10px}
+.team{font-size:15px;color:var(--muted);margin:10px 0}.paper-links{font-size:16px;margin:12px 0 0}.content{display:flex;flex-direction:column;gap:22px;margin-top:24px}p{margin:0 0 14px}p:last-child{margin-bottom:0}strong,b{font-weight:700}
+.grid{display:grid;gap:22px}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.split{display:grid;grid-template-columns:minmax(0,1.57fr) minmax(0,1fr);gap:28px;align-items:start}.stack{display:flex;flex-direction:column;gap:16px}.split>*{min-width:0}
+.panel{background:var(--soft);border:1px solid var(--border);border-radius:10px;padding:20px 24px;min-width:0}.panel.accent{border-top:3px solid var(--section)}.panel.accent h3{color:var(--section)}.panel p{font-size:21px;line-height:1.55}
+.method-summary .panel{background:transparent;padding:0 0 15px;border:0;border-bottom:1px solid var(--border);border-radius:0}.method-summary .panel:last-child{border-bottom:0;padding-bottom:0}
+.flow{display:flex;gap:12px;align-items:stretch}.flow-node{flex:1;min-width:0;border:1px solid #DCE6ED;border-radius:9px;padding:14px 18px;background:#F7FAFC;text-align:center}.flow-node b{display:block;font-size:24px;color:var(--section)}.flow-node small{font-size:16px;color:var(--muted)}
+.callout{padding:15px 22px;border-left:4px solid var(--section);border-radius:0 8px 8px 0;background:color-mix(in srgb,var(--section) 6%,white);font-size:21px;line-height:1.5}.micro,.caption{font-size:16px;color:var(--muted);line-height:1.6}.caption{margin-top:9px}
+.table-wrap{width:100%;max-width:100%;overflow-x:auto;border:1px solid var(--border);border-radius:10px;background:white}table{border-collapse:collapse;width:100%;font-size:21px;line-height:1.5;font-variant-numeric:tabular-nums}caption{text-align:left;padding:12px 17px;font-size:16px;color:var(--muted)}th,td{padding:13px 17px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border)}th{background:color-mix(in srgb,var(--section) 10%,white);color:var(--section);font-size:19px;font-weight:600}tbody tr:nth-child(even){background:var(--soft)}tbody tr:last-child td{border-bottom:0}.number{text-align:right;white-space:nowrap}.core-table td{font-weight:700}
+.original-figure{margin:0;min-width:0}.figure-tool{display:inline-block;min-height:44px;padding:10px 6px;font-size:15px;color:var(--teal);cursor:pointer}.zoom-toggle{accent-color:var(--teal);width:18px;height:18px;vertical-align:middle}.figure-viewport{overflow:auto;max-width:100%;background:white;border:1px solid var(--border);border-radius:10px;padding:8px}.figure-viewport img{display:block;width:100%;max-width:100%;height:auto;object-fit:contain}.zoom-toggle:checked~.figure-viewport img{width:1800px;max-width:none}
+.related-issues{padding-top:18px;border-top:1px solid var(--border)}.related-issues h3{font-size:19px;color:var(--muted)}.related-issues ul{margin:0;padding-left:1.3em;font-size:18px}.related-issues li+li{margin-top:9px}
+.source{margin-top:26px;padding-top:12px;border-top:1px solid var(--border);font-size:14px;color:var(--muted)}.source p{margin-bottom:8px}details{font-size:16px}summary{cursor:pointer;min-height:44px;padding:10px 0}details li{margin:7px 0}p,li,td,th{overflow-wrap:anywhere}code{font-family:var(--font);font-size:.95em;background:#EFF3F6;padding:1px 4px;border-radius:3px}pre{overflow:auto;padding:18px;background:var(--soft);font:15px/1.7 Consolas,monospace}.formula{overflow:auto;padding:16px;text-align:center}
+@media(max-width:1100px){.left-nav{position:static;width:auto;border-right:0;border-bottom:1px solid var(--border);padding:18px}.nav-heading{margin-bottom:10px}.nav-group{margin-bottom:6px}.nav-group nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.layout{margin-left:0;padding:0 14px}.report-section{padding:28px 30px}}
+@media(max-width:760px){body{font-size:18px}.report-section{margin:14px 0;padding:24px 18px;border-radius:10px}.hero{padding-top:30px;padding-bottom:30px}h1{font-size:44px}h1 small{font-size:22px}h2{font-size:28px}h3{font-size:21px}.label{font-size:17px}.grid,.split{grid-template-columns:1fr}.panel{padding:17px 18px}.panel p,.callout{font-size:18px}.flow{flex-wrap:wrap}.flow-node{min-width:140px}.flow-node b{font-size:21px}table{min-width:620px;font-size:17px}th{font-size:16px}th,td{padding:10px 13px}.micro,.caption{font-size:15px}}
+@media print{body{background:white}.left-nav,.zoom-toggle,.figure-tool{display:none}.layout{margin:0;padding:0}.report-section{margin:0 0 22px;border:0;border-radius:0;box-shadow:none;padding:18px 0;background:white;break-inside:auto}h2,h3{break-after:avoid}table{min-width:0}.table-wrap{overflow:visible}.figure-viewport{overflow:visible;border:0}.zoom-toggle:checked~.figure-viewport img{width:100%;max-width:100%}}
+
+body{font-size:20px}.content>h3{margin-top:10px}.content>p{margin:0}.content>ul{margin:0}
+table{font-size:19px}th{font-size:18px}.content{gap:20px}
+.hero>p{font-size:18px}.hero>p:first-of-type{font-size:19px}.hero>p:last-child{font-size:21px}
+.original-figure{max-width:1150px}.source{margin:0;padding-top:12px}
+details .table-wrap{margin:12px 0}details p,details li{font-size:17px}
+@media(max-width:760px){table{font-size:17px}th{font-size:16px}.hero>p:last-child{font-size:18px}}
+</style></head><body><aside class="left-nav" aria-label="左侧目录"><div class="nav-heading"><b>汇报目录</b></div><div class="nav-group"><h2>AMP1+ · JustRUA · PEAR</h2><nav aria-label="本篇章节"><a class="section-link" href="#overview"><span>01</span>对比范围</a><a class="section-link" href="#methods"><span>02</span>三篇解决什么</a><a class="section-link" href="#iteration"><span>03</span>更新流程与产物</a><a class="section-link" href="#results"><span>04</span>结果与泛化范围</a><a class="section-link" href="#questions"><span>05</span>尚未量化的部分</a></nav></div><a class="nav-back" href="../README.md">← 返回知识库</a><a class="nav-back" href="../review/论文审阅表.html">论文与原始资料</a></aside><div class="layout"><main class="report"><section class="report-section hero" id="overview"><p class="label">记忆与参数后训练</p><h1>AMP1+ · JustRUA · PEAR<small>记忆、技能代码与模型参数的迭代对比</small></h1><p>依据三篇原论文与官方代码整理，2026-11-18。关注初始化、何时更新、保留什么，以及对新布局、新任务、新本体的效果。</p>
+<p><a href="amp1plus.html">AMP1+详细汇报</a> · <a href="justrua.html">JustRUA详细汇报</a> · <a href="pear.html">PEAR详细汇报</a></p>
+<p><strong>AMP1+ 更新跨局文件记忆，JustRUA 检验共享技能库的实际收益，PEAR 通过仿真RL更新模型参数。</strong>三者的更新对象、探索预算和评测口径不同。</p></section><section class="report-section" id="methods"><h2>三篇分别解决什么</h2><div class="content"><div class="table-wrap" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th scope="col">工作</th>
+<th scope="col">核心问题</th>
+<th scope="col">提出的方法</th>
+<th scope="col">本次分类</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AMP1+ · Apple</td>
+<td>如何避免每局重写代码，并把经验用于后续任务</td>
+<td>练习后反思成败与图像／代码轨迹，更新笔记和Python库</td>
+<td>Memory，关联Code + Policy、技能成长</td>
+</tr>
+<tr>
+<td>JustRUA · 华科、清华、北大、ModelBest、腾讯</td>
+<td>哪些Harness设计确实带来收益</td>
+<td>固定模型与规划器，拆分历史、动作、经验与几何输入做对照</td>
+<td>Code + Policy，关联技能成长与系统评估</td>
+</tr>
+<tr>
+<td>PEAR · MIT、Berkeley、UCSD、NVIDIA、Inco AI</td>
+<td>如何训练开源模型直接使用机器人</td>
+<td>Qwen3.8-27B在仿真中进行多轮交互式RL，输出末端动作</td>
+<td>RL 后训练优化，关联Sim2Real</td>
+</tr>
+</tbody>
+</table></div>
+<p>JustRUA 的最终配置未使用自建技能库。其五轮实验是经验复用的对照证据，不能将最终50.3分算作技能迭代收益。</p></div></section><section class="report-section" id="iteration"><h2>更新流程与最后留下什么</h2><div class="content"><div class="table-wrap" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th scope="col">设置</th>
+<th scope="col">初始化</th>
+<th scope="col">一次更新前收集什么</th>
+<th scope="col">更新什么</th>
+<th scope="col">后续怎样用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AMP1+ Few-shot</td>
+<td>每任务空Memory，任务间分开</td>
+<td>4条练习episode，每任务最多12批；独立练习5次并验证选择</td>
+<td>任务自己的Markdown与Python库</td>
+<td>冻结后在该任务的新布局读取和调用</td>
+</tr>
+<tr>
+<td>AMP1+ Continual</td>
+<td>全任务共用空Memory</td>
+<td>每个任务位置执行后反思，经历42任务</td>
+<td>同一份通用笔记与基础操作代码</td>
+<td>后续任务与阶段评测共用冻结快照</td>
+</tr>
+<tr>
+<td>JustRUA技能消融</td>
+<td>RoboDawn成功示范生成4个基础操作</td>
+<td>每轮一组不同任务，附录列9／9／5／7／6次</td>
+<td>共享Skill Code与Guide，最终8个命名操作</td>
+<td>所有任务使用同一库；冻结V5重测</td>
+</tr>
+<tr>
+<td>PEAR</td>
+<td>基础Qwen3.8-27B，无机器人示范SFT</td>
+<td>同状态8次尝试，过滤后128组，共1,024条episode</td>
+<td>做1次模型优化器更新，共340步</td>
+<td>固定权重，看图和局内历史生成末端动作</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>计数核对。</strong>AMP1+源码的continual泛化任务同时运行两种配置，42个任务位置按公开设置展开为54条episode、42次debrief。JustRUA附录只列明36次执行。PEAR按批次配置计算348,160条入选训练episode，实际采样还包含被过滤的组。</p></div></section><section class="report-section" id="results"><h2>结果各自支持什么</h2><div class="content"><div class="table-wrap" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th scope="col">工作与协议</th>
+<th scope="col">对照与结果</th>
+<th scope="col">支持的结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AMP1+ 每任务练习，新布局评测</td>
+<td>RoboDojo 42任务SR 26.4%→84.1%</td>
+<td>练习后的任务专属Memory可泛化到该任务新布局</td>
+</tr>
+<tr>
+<td>AMP1+ 跨任务共享</td>
+<td>全任务SR 26.4%→57.6%；经历前10任务后，尚未经历的最后12任务24%→47%</td>
+<td>通用本体知识和操作程序可以跨任务迁移</td>
+</tr>
+<tr>
+<td>JustRUA 共享技能库</td>
+<td>固定111局Overall 38.0→37.0，SR 31.0%→26.3%；空抓47→33</td>
+<td>局部行为改善，没有观察到整体成功率提升</td>
+</tr>
+<tr>
+<td>PEAR RL</td>
+<td>LIBERO SR 1.6%→74.4%；未训练Long 0.4%→39.0%；新YAM真机0/30→18/30</td>
+<td>参数后训练产生跨任务及跨本体迁移，范围受具体实验限制</td>
+</tr>
+<tr>
+<td>PEAR 完整RoboDojo</td>
+<td>五类别宏平均0.08%→5.50%，540局中21局成功</td>
+<td>两个任务上的高SR尚未扩展到全基准，长上下文是明显瓶颈</td>
+</tr>
+</tbody>
+</table></div>
+<p>AMP1+ Few-shot含任务专属练习与五次运行的验证选择；JustRUA用111局低成本固定子集；PEAR完整RoboDojo用540局。以上数字用于解释各自对照，不能作为同协议排行榜。</p></div></section><section class="report-section" id="questions"><h2>尚未量化的部分</h2><div class="content"><ul>
+<li><strong>Memory与Code各自贡献。</strong>AMP1+论文没有Notes-only／Code-only结果，JustRUA也未分开消融Skill Code和Guide。</li>
+<li><strong>版本的稳定收益。</strong>JustRUA缺少V1–V4固定集成绩；AMP1+跨任务曲线10→20任务时50.3%→49.9%，后续更新并非都带来净增益。</li>
+<li><strong>长轨迹信用分配。</strong>PEAR将同一episode的优势给所有生成token，未提供CaPtain式逐次模型调用的物理Critic推进评分。</li>
+<li><strong>本文与代码的差异。</strong>PEAR论文写最后115步训练两个RoboDojo任务，当前公开Stage3配方还混入LIBERO；两者分别记录。</li>
+</ul>
+<p class="source">来源：AMP1+ §2C／§4E与官方practice快照；JustRUA Tables 1／3／4／19；PEAR §3–4、附录A／E／G及官方训练脚本。原始人工笔记中的对比思路已保留，计数和阶段数据按上述一手来源补充。</p></div></section></main></div><script>
+const chapterLinks = [...document.querySelectorAll('.section-link')];
+const reportSections = [...document.querySelectorAll('.report-section')];
+function markChapter(id) {
+  for (const link of chapterLinks) {
+    if (link.hash === '#' + id) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+}
+const chapterObserver = new IntersectionObserver(entries => {
+  for (const entry of entries) if (entry.isIntersecting) markChapter(entry.target.id);
+}, {rootMargin: '-10% 0px -65% 0px'});
+for (const section of reportSections) chapterObserver.observe(section);
+</script></body></html>
