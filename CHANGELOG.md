@@ -4,6 +4,13 @@
 
 
 
+## 2026-11-27 · BAPL与EvoTER：策略边界与Skill迭代
+
+- 新增[BAPL知识卡](papers/bapl.md)、[EvoTER知识卡](papers/evoter.md)、完整阅读笔记和离线HTML，保留5张不重复原论文图；附官方公开的插入Skill、几何脚本与调用记录。
+- BAPL归入Code + Policy，EvoTER归入Skill Growth；同步README分类计数、审阅表与来源核对记录。
+- BAPL保留D0/D1/D2训练、独立任务探索与冻结Memory、模型消融、耗时及归因限制；EvoTER保留3轮探索、新旧库完整任务验收、Sim2Real与开发token成本。
+- 根据2026-11-26完成的本地报告同步；Codex对照原论文v1、官方项目与既有阅读讨论整理并自审，未运行作者实验；既有论文内容未改动。
+
 ## 2026-11-18 · AMP1+、JustRUA与PEAR：记忆、技能与参数迭代
 
 - 新增3篇知识卡、完整笔记和离线HTML，新增[三篇迭代对比](reports/amp-justrua-pear.html)，保留5张不重复的原论文图。

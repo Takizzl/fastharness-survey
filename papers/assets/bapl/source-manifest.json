@@ -1,0 +1,34 @@
+[
+  {
+    "paper": "bapl",
+    "path": "paper.html",
+    "url": "https://arxiv.org/html/2611.32238v1",
+    "bytes": 512957,
+    "sha256": "d86e35b2cd797be04a9e5bff6a8b07efbd6a34e2cc0e734f3f8c21a15c3cb2d9",
+    "retrieved_on": "2026-11-26"
+  },
+  {
+    "paper": "bapl",
+    "path": "paper.pdf",
+    "url": "https://kaipengfang.github.io/bapl-agentic-manip/assets/paper/boundary-aware-policy-learning.pdf",
+    "bytes": 17831295,
+    "sha256": "de79ece461a6eaed057c91b1b8ca50abda912996007ebc2fac73c6a06660d811",
+    "retrieved_on": "2026-11-26"
+  },
+  {
+    "paper": "bapl",
+    "path": "website.html",
+    "url": "https://kaipengfang.github.io/bapl-agentic-manip/",
+    "bytes": 37748,
+    "sha256": "56868c6f1b5ae6b00c51a7fa5140319301be3ff913c0eb8d5056b05eac75ebaf",
+    "retrieved_on": "2026-11-26"
+  },
+  {
+    "paper": "bapl",
+    "path": "overview-original.png",
+    "url": "https://arxiv.org/html/2611.32238v1/overview_fig2.png",
+    "bytes": 210466,
+    "sha256": "24b0624148d816c7d3cebb37d8775f1cb9fc845b19ae4ed2b49cdbcee29c6920",
+    "retrieved_on": "2026-11-26"
+  }
+]

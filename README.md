@@ -10,9 +10,9 @@
 | Category | Focus | Papers |
 |:---:|:---:|:---:|
 | [1. VLM1 + VLM2](#vlm) | Plugging in VLMs, failure reflection | 1 |
-| [2. Code + Policy](#code-policy) | Code / orchestration driving policies | 11 |
+| [2. Code + Policy](#code-policy) | Code / orchestration driving policies | 12 |
 | [3. Memory](#memory) | Memory mechanisms | 7 |
-| [4. Skill Growth](#skill) | Accumulating a skill library | 2 |
+| [4. Skill Growth](#skill) | Accumulating a skill library | 3 |
 | [5. Real-Robot Self-Improvement](#real-robot) | Iterating policies on real robots | 3 |
 | [6. Harness Evolution](#harness-evolution) | Harness search, selection, diagnosis and constraints | 5 |
 | [7. RSI Projects](#rsi-projects) | Integrated robot systems and self-improvement | 6 |
@@ -54,6 +54,7 @@
 | **REA**: A Routed Embodied Agent Runtime for Asynchronous Brain-Cerebellum Control<br>\[[Paper](https://arxiv.org/abs/2610.42053v1)\] \[[Code](https://github.com/InfRec-Cardinal/REA)\] \[[Website](https://mikeeeeeeeeeeeeee.github.io/REA/)\] | arXiv 2026.10 | 统一策略接口，按统计或Agent选程序，按异常或视觉判断触发恢复 | LIBERO-Pro 3000次：95.9%，SDK 94.7% | NUS<br>InfRec |
 | **RoboBranch**: Branching Exploration as a New Scaling Axis for Robot-Use Agents<br>\[[Paper](https://openreview.net/forum?id=TJteJVAzk1)\] · [笔记](papers/robobranch.md) | ICLR 2027 投稿 | 冻结Qwen和VLA，同状态比较10个候选结果，逐轮修订任务指南，评测执行单条轨迹。 | RoboTwin250局：同Qwen基线46.8%→57.6% | Anonymous |
 | **JustRUA**: A Controlled Study of GPT-6 Robot-Use Agents<br>\[[Paper](https://arxiv.org/abs/2611.16009v1)\] \[[Code](https://github.com/ZefanW/JustRUA)\] \[[Website](https://zefanw.github.io/JustRUA/)\] | arXiv 2026.11 | 固定Astra与规划器，拆分验证历史、动作、经验和几何；最终保留局内历史、短运动与几何。 | RoboDojo111局：技能库38.0→37.0分 | HUST<br>Tsinghua |
+| **BAPL**: Boundary-Aware Policy Learning for Agent-Orchestrated Robot Manipulation<br>\[[Paper](https://arxiv.org/abs/2611.32238v1)\] \[[Website](https://kaipengfang.github.io/bapl-agentic-manip/)\] · [笔记](papers/bapl.md) | arXiv 2026.11 | 局部接触训练π0.5，Agent按状态交接；成功系统轨迹重训VLA，提前接管并减少调用。 | RoboTwin50任务×10局：Harness72%→98.4% | UESTC<br>Shanghai AI Lab |
 
 <br>
 
@@ -81,6 +82,7 @@
 |:---:|:---:|:---:|:---:|:---:|
 | **ASPIRE**: Agentic /Skills Discovery for Robotics<br>\[[Paper](https://arxiv.org/abs/2607.00272)\] \[[Code](https://github.com/NVlabs/ASPIRE)\] \[[Website](https://research.nvidia.com/labs/gear/aspire/)\] | arXiv 2026.06 | 记录每个原语调用的输入、输出和画面，Agent 只修出错的原语，验证有效的修复存入技能库 | LIBERO-Pro 扰动测试：72%，之前最好的 CaP-Agent0 18% | NVIDIA |
 | **RECENT**: Efficient Skill Grounding via Code Refactoring with Small Language Models<br>\[[Paper](https://arxiv.org/abs/2606.07999v1)\] · [笔记](papers/recent.md) | ICML 2026 | 保留技能代码控制结构，小语言模型修改本体和环境相关绑定，执行检查触发局部修复。 | 真机扫码装袋10次：CaP4/10→RECENT8/10 | Sungkyunkwan Univ. |
+| **EvoTER**: Evolving Embodied Agents via Tool-Use Experience and Reflection<br>\[[Paper](https://arxiv.org/abs/2611.27797v1)\] \[[Website](https://evoter-project.github.io/)\] · [笔记](papers/evoter.md) | arXiv 2026.11 | 固定模型与工具，Agent从轨迹修订技能文档和脚本，完整任务成功率提高才接受。 | RoboCasa365 50任务：空库53.6%→80.4% | CASIA<br>UCAS |
 
 <br>
 

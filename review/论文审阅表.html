@@ -21,6 +21,7 @@ p{margin:0}
 .note{font-size:12px;color:#646a73;margin:0 0 8px}
 </style></head><body>
 <h3>FastHarness 论文审阅表</h3>
+<p class="note">2026-11-27：新增BAPL与EvoTER。Codex根据已整理的论文v1及官方项目材料核对，分别归入Code + Policy与技能增长；区分模型训练、经验修改、开发预算与冻结评测。</p>
 <p class="note">2026-11-08：新增RoboBranch，Codex对照用户提供的20页匿名原文整理并自审；保留ICLR 2027投稿阶段、同状态分支与任务内留出评测边界；论文结果与讨论方案分开记录。</p>
 <p class="note">2026-11-05：新增LIFE，Codex依据用户笔记、论文v2与官方代码说明整理并自审；区分新增实验、ReSight复用结果和在线更新边界。</p>
 <p class="note">2026-11-03：新增REA与EBench-Astra；Codex依据原文、官方实现与阅读问答整理并自审，区分路由变体、Judge指标与评测条件。</p>
@@ -48,7 +49,7 @@ p{margin:0}
 </tr>
 
 <tr>
-<td class="m" rowspan="11">2. Code + Policy</td>
+<td class="m" rowspan="12">2. Code + Policy</td>
 <td class="p"><a href="https://arxiv.org/abs/2603.22435">CaP-X</a><br><b>（ICML 2026）</b><br></td>
 <td class="c">Code-as-Policy 依赖人写的高层 API，看不出模型本身能力</td>
 <td>Coding Agent 只拿 <b>Low-level Primitive</b>（SAM3 分割、IK 求解、Motion Planning），<b>多轮写代码</b>：每轮执行后读取 stdout / 报错，以及 VDM（把前后图像变化转成文字），据此改代码；CaP-Agent0 再加入从成功代码中<b>自动提炼的 Skill Library</b>，并<b>多模型并行生成、合成一份代码</b>执行；CaP-RL 用 <b>GRPO</b>、以仿真成功为奖励训练 Qwen2.5-Coder-7B。</td>
@@ -144,6 +145,15 @@ p{margin:0}
 <td>未报告真机实验。</td>
 <td>华中科技大学、清华大学、北京大学、ModelBest、腾讯</td>
 </tr>
+<tr>
+<td class="p"><a href="https://arxiv.org/abs/2611.32238v1">BAPL</a><br>arXiv 2026.11<br><a href="../papers/bapl.md">知识卡</a> · <a href="../reports/bapl.html">完整汇报</a></td>
+<td>VLA只在部分起始状态下可靠，Agent可能在不合适的位置、朝向或任务阶段交出控制权。</td>
+<td>用多起点接触片段训练π0.5，并用提示词明确原语准备、局部VLA执行与事后检查；再用整理后的成功完整轨迹重训VLA，提前接管任务。每个Agent配置先探索任务、形成Memory，再冻结记忆评测；没有训练独立路由器或对Agent做RL。</td>
+<td>Claude Opus5.5 high，RoboTwin2.0全50任务各10局C2R：Harness VLA72.0%→BAPL98.4%。30任务模型消融：Sol high85.0%、Astra high83.3%，各自探索自己的Memory。RoboDojo仅26任务平均69.2%，Harness40.8%。D1后全50任务Easy96.4%→97.2%、Hard93.6%→94.2%，API成本与耗时降幅跨两设置平均41.3%、37.5%；不能混作同一测试集。</td>
+<td>双臂灵巧手将梨和橙子放入白碗，40条局部遥操作示范；展示一次成功，记录571秒、40次LLM调用；未报告重复试验平均成功率或真机第二阶段。</td>
+<td>电子科技大学、上海人工智能实验室、同济大学、上海创智学院</td>
+</tr>
+
 
 
 <tr>
@@ -204,7 +214,7 @@ p{margin:0}
 
 
 <tr>
-<td class="m">4. 技能增长</td>
+<td class="m" rowspan="2">4. 技能增长</td>
 <td class="p"><a href="https://arxiv.org/abs/2607.00272">ASPIRE</a><br></td>
 <td class="c">程序失败后难定位原因，修复经验无法跨任务积累</td>
 <td><b>执行引擎</b>记录每次原语调用的输入、输出、返回状态和前后关键帧，Coding Agent（Claude Code）据此<b>定位失败的原语并只修补该部分</b>；<b>进化搜索</b>每轮生成 K 个候选程序，以前 3 名和剩余失败为参考继续改，分数更高才替换；在验证种子上有效的修复由 Coordinator <b>审核后写入 Skill Library</b>，后续任务检索使用。<p><b>已有资料补充：</b>分开记录三种迭代：Fix Loop 修复单个任务程序；Evolutionary Search 在多个策略假设中搜索；协调者把有证据的 findings 和有效代码片段整理进共享技能。后续任务先读已有技能，再根据本任务反馈修改程序。 <a href="../papers/aspire.md">实现协议与证据边界</a></p></td>
@@ -216,6 +226,15 @@ p{margin:0}
 <p><b>任务结果：</b></p><ul><li>碗放盘子：20/20 → 20/20</li><li>拿汽水罐：13/20 → 19/20</li><li>开抽屉：0/20 → 11/20</li><li>token 少 2~9 倍</li></ul></td>
 <td class="c">NVIDIA GEAR（Jim Fan、朱玉可组）、UMich、UIUC、UC Berkeley、CMU</td>
 </tr>
+<tr>
+<td class="p"><a href="https://arxiv.org/abs/2611.27797v1">EvoTER</a><br>arXiv 2026.11<br><a href="../papers/evoter.md">知识卡</a> · <a href="../reports/evoter.html">完整汇报</a></td>
+<td>局部操作修复不保证共享Skill库能提高完整任务成功率，更新也可能影响后续步骤。</td>
+<td>冻结GPT-6.1 Sol medium及阶段内普通工具，由Explorer记录成功和失败轨迹，Diagnoser修订Skill文档和Python脚本，Validator用相同验证任务与种子比较新旧库，仅接受完整任务成功率提高的候选。3轮进化后冻结仿真库，迁移真机继续修改并验证，不更新模型参数。</td>
+<td>RoboCasa365 Target50：18Atomic、16Composite-Seen、16Composite-Unseen，同模型同工具空库→进化库：81.11%→94.44%、47.50%→78.75%、28.75%→66.25%，任务宏平均53.60%→80.40%。每轮50任务×5探索种子，每实例初次加最多2次重试；3轮进化。验证种子与该轮探索不同、跨轮更换；验证记录可用于后续诊断，最终冻结测试不参与更新。Seen/Unseen指VLA训练接触情况，不代表Agent未开发该任务。</td>
+<td>Franka双指软夹爪。3个短任务，空库→仿真初始化首次成功尝试4→1、2→1、2→1；冻结测试3/5→4/5、2/5→5/5、1/5→4/5。3个长任务从同一仿真库出发：直接迁移各1/5，真机继续进化后4/5、5/5、5/5；各条件测试5局。真机π0.5微调数据量与独立策略成功率未报告；开发尝试更少不保证总token更少。</td>
+<td>中科院自动化所、国科大</td>
+</tr>
+
 
 <tr>
 <td class="m">5. 真机迭代恢复</td>

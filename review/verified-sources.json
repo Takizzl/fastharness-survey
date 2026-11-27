@@ -298,5 +298,25 @@
     "source": "https://arxiv.org/abs/2611.18562v1",
     "location": "v1 §3–4，附录A/B/E/G、图11；官方train配方与README，d604856a；Stage3公开脚本保留LIBERO混采",
     "result": "LIBERO40任务×50局：1.6%→74.4%；未训练Long0.4%→39.0%；新任务指令57.4%，π0.5为0.75%。最终完整RoboDojo42任务54配置×10局，宏平均0.08%→5.50%，21/540局成功。340步按配置推算348160条入选episode，非全部采样条数。"
+  },
+  "bapl": {
+    "date": "2026-11-27",
+    "source": "https://arxiv.org/abs/2611.32238v1",
+    "location": "v1 §3–4、Tables1–2、Figure6；附录A/B/C/E/F，TablesS6–S9；项目页Code soon",
+    "result": "Claude Opus5.5 high，RoboTwin2.0全50任务各10局C2R：Harness VLA72.0%→BAPL98.4%。30任务模型消融：Sol high85.0%、Astra high83.3%，各自探索自己的Memory。RoboDojo仅26任务平均69.2%，Harness40.8%。D1后全50任务Easy96.4%→97.2%、Hard93.6%→94.2%，API成本与耗时降幅跨两设置平均41.3%、37.5%；不能混作同一测试集。",
+    "real_result": "双臂灵巧手将梨和橙子放入白碗，40条局部遥操作示范；展示一次成功，记录571秒、40次LLM调用；未报告重复试验平均成功率或真机第二阶段。",
+    "document_sha256": "de79ece461a6eaed057c91b1b8ca50abda912996007ebc2fac73c6a06660d811",
+    "source_note": "已归档2026-11-26的论文v1与官方项目来源；报告内相关问题与作者结果分开。",
+    "reviewed_by": "Codex，依据原文及已有阅读讨论整理并自审"
+  },
+  "evoter": {
+    "date": "2026-11-27",
+    "source": "https://arxiv.org/abs/2611.27797v1",
+    "location": "v1 §III–IV、TablesI–II、Figures1–5；官方constrained-insertion Skill、geometry.py及调用JSON",
+    "result": "RoboCasa365 Target50：18Atomic、16Composite-Seen、16Composite-Unseen，同模型同工具空库→进化库：81.11%→94.44%、47.50%→78.75%、28.75%→66.25%，任务宏平均53.60%→80.40%。每轮50任务×5探索种子，每实例初次加最多2次重试；3轮进化。验证种子与该轮探索不同、跨轮更换；验证记录可用于后续诊断，最终冻结测试不参与更新。Seen/Unseen指VLA训练接触情况，不代表Agent未开发该任务。",
+    "real_result": "Franka双指软夹爪。3个短任务，空库→仿真初始化首次成功尝试4→1、2→1、2→1；冻结测试3/5→4/5、2/5→5/5、1/5→4/5。3个长任务从同一仿真库出发：直接迁移各1/5，真机继续进化后4/5、5/5、5/5；各条件测试5局。真机π0.5微调数据量与独立策略成功率未报告；开发尝试更少不保证总token更少。",
+    "document_sha256": "b36d82e373b53a11e72d02c6d220b024117995b036a443b8271522d10493da89",
+    "source_note": "已归档2026-11-26的论文v1与官方项目来源；报告内相关问题与作者结果分开。",
+    "reviewed_by": "Codex，依据原文及已有阅读讨论整理并自审"
   }
 }

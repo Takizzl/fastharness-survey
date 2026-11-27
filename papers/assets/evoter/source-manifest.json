@@ -1,0 +1,82 @@
+[
+  {
+    "paper": "evoter",
+    "path": "paper.html",
+    "url": "https://arxiv.org/html/2611.27797v1",
+    "bytes": 269980,
+    "sha256": "0a9bdf69c8e8668b99082e6a40641c5d6a9b6bb6dd913874f68bebae82d494d8",
+    "retrieved_on": "2026-11-26"
+  },
+  {
+    "paper": "evoter",
+    "path": "paper.pdf",
+    "url": "https://arxiv.org/pdf/2611.27797v1",
+    "bytes": 4941517,
+    "sha256": "b36d82e373b53a11e72d02c6d220b024117995b036a443b8271522d10493da89",
+    "retrieved_on": "2026-11-26"
+  },
+  {
+    "paper": "evoter",
+    "path": "website.html",
+    "url": "https://evoter-project.github.io/",
+    "bytes": 82606,
+    "sha256": "5f63684e7e94e615547cc460ea3d85cfd3d76e2fb18f2a3fef10ec8945d98599",
+    "retrieved_on": "2026-11-26"
+  },
+  {
+    "paper": "evoter",
+    "path": "fig1_overview.pdf",
+    "url": "https://evoter-project.github.io/assets/figures/fig1_overview.pdf",
+    "bytes": 1770235,
+    "sha256": "d0317665659bdbcf65af14715f3483d56adf8c6aef7b9926dbc4871d4d55f3c4",
+    "retrieved_on": "2026-11-26"
+  },
+  {
+    "paper": "evoter",
+    "path": "fig2_evolution.pdf",
+    "url": "https://evoter-project.github.io/assets/figures/fig2_evolution.pdf",
+    "bytes": 55512,
+    "sha256": "5b783dda466a584bc0fee1f69390df8bfbdb54b43b0c94107207ad8f0cca5024",
+    "retrieved_on": "2026-11-26"
+  },
+  {
+    "paper": "evoter",
+    "path": "fig4_cases.pdf",
+    "url": "https://evoter-project.github.io/assets/figures/fig4_cases.pdf?v=20261121-fig4-submitted",
+    "bytes": 479466,
+    "sha256": "d111c896e506d21510e2126aa9248397154fa67372aa4772eaf260249e868331",
+    "retrieved_on": "2026-11-26"
+  },
+  {
+    "paper": "evoter",
+    "path": "fig5_real.pdf",
+    "url": "https://evoter-project.github.io/assets/figures/fig5_real.pdf",
+    "bytes": 2274463,
+    "sha256": "2755065061943f9e594484e141b16b45daab625e40252ad5a9327f8c8bfb6137",
+    "retrieved_on": "2026-11-26"
+  },
+  {
+    "paper": "evoter",
+    "path": "constrained-insertion_SKILL.md",
+    "url": "https://evoter-project.github.io/assets/skills/deliver/constrained-insertion_SKILL.md",
+    "bytes": 3615,
+    "sha256": "273e7069e10afce3e3fe471d34154e1204ab0dc7b67d1f238bb7cf93ababc2b5",
+    "retrieved_on": "2026-11-26"
+  },
+  {
+    "paper": "evoter",
+    "path": "geometry.py",
+    "url": "https://evoter-project.github.io/assets/skills/deliver/geometry.py",
+    "bytes": 2725,
+    "sha256": "be534692b669e50e996b8b1fe3c4f9f018aa5aa856c5202c62016ae220972297",
+    "retrieved_on": "2026-11-26"
+  },
+  {
+    "paper": "evoter",
+    "path": "align_free_end_obs70.json",
+    "url": "https://evoter-project.github.io/assets/skills/deliver/align_free_end_obs70.json",
+    "bytes": 1871,
+    "sha256": "e1158c867ac022b641d66ecfade714e1cc5b8f8ec48232fd655acb7afc0dac54",
+    "retrieved_on": "2026-11-26"
+  }
+]
