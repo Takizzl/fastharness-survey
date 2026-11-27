@@ -180,7 +180,7 @@
 | **Astranomy**: An Empirical Study of GPT-6 Astra as a Native Robot Policy<br>\[[Report](https://research.nvidia.com/labs/srl/projects/astranomy/)\] \[[Website](https://research.nvidia.com/labs/srl/projects/astranomy/)\] · [笔记](papers/astranomy.md) | 技术报告 2026.10 | 固定Astra，对比直接控制、Agent执行和监督下游策略，消融几何、历史与动作接口。 | RoboLab-120：Direct66.3%，Agentic74.8% | NVIDIA |
 | **π0.7**: a Steerable Generalist Robotic Foundation Model with Emergent Capabilities<br>\[[Paper](https://www.pi.website/download/pi07.pdf)\] \[[Website](https://www.pi.website/blog/pi07)\] · [笔记](papers/pi07.md) | 技术论文 2026.04 | coaching训练上层子任务策略，世界模型生成目标图；VLA训练隔离梯度，部署据目标输出动作。 | 图16：5任务比较自主执行与人工coaching | Physical Intelligence |
 | **SpatialHarness**: Test-Time Spatial Scaffolding for Fine Robotic Manipulation<br>\[[Paper](https://arxiv.org/abs/2610.12457v1)\] \[[Website](https://emilia113.github.io/SpatialHarness/)\] · [笔记](papers/spatialharness.md) | arXiv 2026.10 | 维护与真实执行同步的仿真场景，渲染互补视角并提供物体位姿，辅助冻结Astra控制。 | Franka4任务各15次：18.33%→83.33% | Fudan Univ.<br>SMU |
-| **EBench-Astra**: How Far Does a Frontier Agent Get as an Embodied Policy?<br>\[[Paper](https://internrobotics.github.io/EBench-Astra-Tech-Report/)\] \[[Website](https://internrobotics.github.io/EBench-Astra-Tech-Report/)\] | Technical Report 2026 | Astra读取单条加工示范，根据图像和状态直接输出动作块，与VLA和WAM独立对比 | EBench 26任务510次：46.7%，OpenWAM 55.3% | Shanghai AI Lab<br>SJTU |
+| **EBench-Astra**: How Far Does a Frontier Agent Get as an Embodied Policy?<br>\[[Paper](https://sage-physicalai.github.io/EBench-Astra-Tech-Report/)\] \[[Website](https://sage-physicalai.github.io/EBench-Astra-Tech-Report/)\] | Technical Report 2026 | Astra读取单条加工示范，根据图像和状态直接输出动作块，与VLA和WAM独立对比 | EBench 26任务510次：46.7%，OpenWAM 55.3% | Shanghai AI Lab<br>SJTU |
 
 <br>
 

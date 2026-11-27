@@ -5,8 +5,8 @@
 | 模块 | 12. Perception and Execution |
 | Year / Venue | Technical Report 2026 |
 | Team | Shanghai AI Lab、SJTU |
-| Paper | https://internrobotics.github.io/EBench-Astra-Tech-Report/ |
-| Website | https://internrobotics.github.io/EBench-Astra-Tech-Report/ |
+| Paper | https://sage-physicalai.github.io/EBench-Astra-Tech-Report/ |
+| Website | https://sage-physicalai.github.io/EBench-Astra-Tech-Report/ |
 
 [返回分类](../README.md#perception-execution) · [完整阅读HTML](../reports/ebench-astra.html)
 
@@ -28,7 +28,7 @@ Astra读取单条加工示范，根据图像和状态直接输出动作块，与
 
 How Far Does a Frontier Agent Get as an Embodied Policy? 团队为上海人工智能实验室，与上海交大、复旦、浙江大学作者。官方页面仍标 arXiv Coming soon，当前以在线报告为原文。
 
-[Report／Website](https://internrobotics.github.io/EBench-Astra-Tech-Report/) · [REA 笔记](rea.md)
+[Report／Website](https://sage-physicalai.github.io/EBench-Astra-Tech-Report/) · [REA 笔记](rea.md)
 
 **主评测由 Astra 直接控制机器人，与后训练 VLA／WAM 独立比较，没有下游 VLA 接管或修正 Astra 动作。**
 
@@ -98,4 +98,4 @@ AMapbot 纳入总榜，但因缺少公开报告和代码，不在后续详细分
 
 ## 来源
 
-[在线报告§01–04、§07；任务等权指标与物理步数／模型预算条件](https://internrobotics.github.io/EBench-Astra-Tech-Report/)。Codex依据原文、官方实现与用户阅读问答整理；阅读判断单列。
+[在线报告§01–04、§07；任务等权指标与物理步数／模型预算条件](https://sage-physicalai.github.io/EBench-Astra-Tech-Report/)。Codex依据原文、官方实现与用户阅读问答整理；阅读判断单列。
